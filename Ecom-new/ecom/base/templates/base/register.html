@@ -1,0 +1,29 @@
+{% extends 'base/base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="container">
+    <a href="{% url 'home' %}" class="back">←</a>
+    <h2>Register</h2>
+    <p>Create your new account</p>
+    <form method="POST">{% csrf_token %}
+      <input type="text" name="username" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="abc123@gmail.com" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <div class="options">
+        <label><input type="checkbox" name="remember"> Remember Me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div class="divider">Or continue with</div>
+    <div class="social-icons">
+      <img src="{% static 'img/facebook.png' %}" alt="Facebook">
+      <img src="{% static 'img/google.png' %}" alt="Google">
+      <img src="{% static 'img/apple.png' %}" alt="Apple">
+    </div>
+    <p>Already have an account? <a href="{% url 'login' %}">Sign up</a></p>
+  </div>
+</div>
+{% endblock %}

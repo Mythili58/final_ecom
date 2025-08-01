@@ -1,0 +1,103 @@
+{% extends 'base/base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: white;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .login-container {
+        max-width: 400px;
+        margin: auto;
+        padding: 1rem;
+        text-align: center;
+    }
+    .top-image {
+        background: url('/static/base/images/plant-banner.jpg') no-repeat center;
+        background-size: cover;
+        height: 250px;
+        border-bottom-left-radius: 80px;
+    }
+    .login-header h2 {
+        color: #2d6a4f;
+        margin-top: 1rem;
+    }
+    .input-group {
+        background: #d8f3dc;
+        border-radius: 10px;
+        margin: 1rem 0;
+        padding: 0.5rem;
+        display: flex;
+        align-items: center;
+    }
+    .input-group i {
+        margin-right: 10px;
+        color: #1b4332;
+    }
+    .input-group input {
+        border: none;
+        background: transparent;
+        width: 100%;
+        padding: 0.5rem;
+        outline: none;
+    }
+    .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: #1b4332;
+        margin-bottom: 1rem;
+    }
+    .btn-login {
+        background-color: #1b4332;
+        color: white;
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 30px;
+        width: 100%;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+    .bottom-link {
+        font-size: 0.9rem;
+    }
+    .bottom-link a {
+        color: #1b4332;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="top-image"></div>
+
+<div class="login-container">
+    <div class="login-header">
+        <h2>Welcome Back</h2>
+        <p>Login to your account ?</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" name="username" placeholder="Full Name" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <div class="remember-forgot">
+            <label><input type="checkbox"> Remember Me</label>
+            <a href="#">Forgot password ?</a>
+        </div>
+
+        <button type="submit" class="btn-login">Login</button>
+
+        <div class="bottom-link">
+            Don’t have an account ? <a href="{% url 'register' %}">Sign up</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
